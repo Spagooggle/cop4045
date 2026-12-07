@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{% if name %}Hello, {{ name }}!{% else %}Join the conversation{% endif %}</h1>
+  <div class="forms">
+    <section class="card" aria-labelledby="compose">
+      <h2 id="compose">Write a comment</h2>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="{{ url_for('index') }}">
+        <div class="fields">
+          <label>Your name <input name="author" value="{{ name }}" maxlength="60" required></label>
+          <label>Hashtags <input name="tags" value="{{ tags }}" maxlength="240" placeholder="#NBA, #Heat"></label>
+        </div>
+        <label>Comment <textarea name="body" rows="3" maxlength="2000" required>{{ body }}</textarea></label>
+        <button type="submit">Post comment</button>
+      </form>
+    </section>
+    {% include "_search_form.html" %}
+  </div>
+  <section class="card results" aria-labelledby="recent">
+    <h2 id="recent">Recent posts</h2>
+    {% include "_comments.html" %}
+  </section>
+{% endblock %}
+

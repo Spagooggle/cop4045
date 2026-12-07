@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Search results | Comment Board{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url_for('index') }}">← Back to comments</a>
+  <h1>Search results{% if q %} for “{{ q }}”{% endif %}</h1>
+  <p class="count">
+    {{ comments|length }} {{ "match" if comments|length == 1 else "matches" }}
+    {% if author %} · Author contains “{{ author }}”{% endif %}
+  </p>
+  <div class="search-layout">
+    <section class="card" aria-label="Matching comments">
+      {% include "_comments.html" %}
+    </section>
+    {% include "_search_form.html" %}
+  </div>
+{% endblock %}
+

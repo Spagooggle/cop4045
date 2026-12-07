@@ -1,0 +1,23 @@
+{% if comments %}
+  <table>
+    <thead><tr><th scope="col">Author and date</th><th scope="col">Comment</th></tr></thead>
+    <tbody>
+    {% for comment in comments %}
+      <tr>
+        <td><strong>{{ comment.author }}</strong>
+          <time datetime="{{ comment.posted_at }}">{{ comment.display_time }}</time>
+        </td>
+        <td>
+          <div class="body">{{ comment.body }}</div>
+          {% for tag in comment.tags %}
+            <a class="tag" href="{{ url_for('search', q=tag) }}">{{ tag }}</a>
+          {% endfor %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>{{ "No comments match your search." if request.endpoint == "search" else "No comments yet." }}</p>
+{% endif %}
+

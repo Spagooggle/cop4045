@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Comment Board{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='board.css') }}">
+</head>
+<body>
+  <header class="banner">
+    <div class="wrap">
+      <a href="{{ url_for('index') }}">Comment Board</a>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+    <footer>Program author · {{ program_author }}</footer>
+  </main>
+</body>
+</html>
+

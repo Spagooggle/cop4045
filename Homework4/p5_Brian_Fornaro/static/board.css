@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3ee; color: #202827; font: 16px/1.45 system-ui, sans-serif; }
+.wrap { max-width: 1160px; margin: auto; padding: 0 32px; }
+.banner { background: #153a34; padding: 21px 0; }
+.banner a { color: white; font-size: 19px; font-weight: 700; text-decoration: none; }
+h1 { font: 500 clamp(32px, 5vw, 52px)/1.1 Georgia, serif; margin: 30px 0 24px; overflow-wrap: anywhere; }
+h2 { font: 500 25px Georgia, serif; margin: 0 0 16px; }
+.forms, .search-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
+.card { min-width: 0; background: #fffefa; border: 1px solid #dcded5; border-radius: 14px; padding: 21px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-weight: 650; font-size: 14px; margin-bottom: 12px; }
+input, textarea { display: block; width: 100%; margin-top: 5px; padding: 8px 10px; border: 1px solid #9ea9a1; border-radius: 6px; background: white; color: inherit; font: inherit; font-weight: 400; }
+textarea { resize: vertical; }
+button { background: #17614e; color: white; padding: 8px 16px; font: inherit; font-weight: 650; border: 0; border-radius: 6px; cursor: pointer; }
+button:hover { background: #153a34; }
+a { color: #17614e; }
+:focus-visible { outline: 3px solid #94721d; outline-offset: 2px; }
+.results { margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e5e6dc; vertical-align: top; overflow-wrap: anywhere; }
+th:first-child { width: 32%; }
+th { color: #45584f; font-size: 13px; padding-top: 0; }
+tr:last-child td { border-bottom: 0; }
+time { display: block; font-size: 12px; color: #485951; }
+.body { white-space: pre-wrap; }
+.tag { display: inline-block; margin: 4px 5px 0 0; padding: 1px 7px; background: #e0ede5; border-radius: 5px; font-size: 13px; }
+.back { display: inline-block; margin-top: 26px; }
+.back + h1 { margin-top: 13px; margin-bottom: 8px; }
+.count { color: #485951; margin: 0 0 18px; overflow-wrap: anywhere; }
+footer { color: #485951; font-size: 13px; padding: 22px 0; }
+.error { color: #8b221b; }
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px; }
+  .forms, .search-layout, .fields { grid-template-columns: 1fr; gap: 0; }
+  .forms, .search-layout { gap: 14px; }
+  .card { padding: 16px; }
+}
+

@@ -1,0 +1,9 @@
+<section class="card" aria-labelledby="search-heading">
+  <h2 id="search-heading">Search comments</h2>
+  <form method="get" action="{{ url_for('search') }}">
+    <label>Words or hashtags <input name="q" value="{{ q|default('') }}" placeholder="playoffs #NBA"></label>
+    <label>Author <input name="author" value="{{ author|default('') }}" placeholder="Enter a name"></label>
+    <button type="submit">Search</button>
+  </form>
+</section>
+
